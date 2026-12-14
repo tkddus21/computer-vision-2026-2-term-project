@@ -1,0 +1,84 @@
+{
+  "video": "A001_12141248_C004.mov",
+  "set": 1,
+  "fps": 30.0,
+  "frames": 515,
+  "resolution": [
+    3840,
+    2160
+  ],
+  "hfov_deg_assumed": 70.0,
+  "sweep_deg_estimate": 55.1,
+  "pan_speed_deg_per_s": {
+    "median": 3.64,
+    "p90": 5.47,
+    "max": 12.57
+  },
+  "sharpness_median": 557.5,
+  "sharp_frames": 515,
+  "selection": {
+    "mode": "overlap 0.88",
+    "chosen_src_frames": [
+      6,
+      113,
+      182,
+      248,
+      302,
+      349,
+      418,
+      509
+    ]
+  },
+  "long_side": 1280,
+  "saved": [
+    {
+      "file": "frame_000.jpg",
+      "src_frame": 6,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_001.jpg",
+      "src_frame": 113,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_002.jpg",
+      "src_frame": 182,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_003.jpg",
+      "src_frame": 248,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_004.jpg",
+      "src_frame": 302,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_005.jpg",
+      "src_frame": 349,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_006.jpg",
+      "src_frame": 418,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_007.jpg",
+      "src_frame": 509,
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "warnings": []
+}

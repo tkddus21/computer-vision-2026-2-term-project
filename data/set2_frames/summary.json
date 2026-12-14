@@ -1,0 +1,122 @@
+{
+  "video": "A001_12141416_C015.mov",
+  "set": 2,
+  "fps": 30.01,
+  "frames": 366,
+  "resolution": [
+    3840,
+    2160
+  ],
+  "hfov_deg_assumed": 70.0,
+  "sweep_deg_estimate": null,
+  "pan_speed_deg_per_s": null,
+  "sharpness_median": 1211.0,
+  "sharp_frames": 366,
+  "selection": {
+    "mode": "every 28",
+    "chosen_src_frames": [
+      0,
+      28,
+      56,
+      84,
+      112,
+      140,
+      168,
+      196,
+      224,
+      252,
+      280,
+      308,
+      336,
+      364
+    ]
+  },
+  "long_side": 1280,
+  "saved": [
+    {
+      "file": "frame_000.jpg",
+      "src_frame": 0,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_001.jpg",
+      "src_frame": 28,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_002.jpg",
+      "src_frame": 56,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_003.jpg",
+      "src_frame": 84,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_004.jpg",
+      "src_frame": 112,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_005.jpg",
+      "src_frame": 140,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_006.jpg",
+      "src_frame": 168,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_007.jpg",
+      "src_frame": 196,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_008.jpg",
+      "src_frame": 224,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_009.jpg",
+      "src_frame": 252,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_010.jpg",
+      "src_frame": 280,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_011.jpg",
+      "src_frame": 308,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_012.jpg",
+      "src_frame": 336,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_013.jpg",
+      "src_frame": 364,
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "warnings": []
+}

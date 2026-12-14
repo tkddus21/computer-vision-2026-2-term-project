@@ -1,0 +1,125 @@
+{
+  "experiment": "e6",
+  "description": "α 띠 폭에 따른 심 가시성과 고스팅",
+  "prediction": "심 가시성은 띠 폭에 대해 **단조 감소**할 것이다 (0px 에서 최대, 겹침 전체에서 최소). 반면 고스팅 RMS 는 띠 폭과 **무관하게 일정**할 것이다 — 이 지표는 겹침 영역에서 두 워핑 결과가 얼마나 다른지, 즉 **정렬 오차 자체**를 재는 값이라 섞는 방식과 무관하기 때문이다. 따라서 '띠를 넓히면 고스팅이 생긴다' 는 통념은 고스팅의 **원인**이 아니라 **가시화 정도**에 관한 것이고, 원인은 E3 가 재는 정렬 오차다. 그러므로 최적 띠 폭은 내 정렬 오차에 달려 있다: E3 의 재투영 오차가 1px 수준이면 넓을수록 좋아 200px~겹침 전체가 최선이고, 3px 이상이면 넓은 띠에서 이중상이 눈에 보여 50px 부근이 균형점일 것이다. 7강 p.36 의 αI₁ + (1-α)I₂ 가 '언제 좋은가' 는 정렬 품질에 조건부라는 것이 E6 의 주장이다. [근거: 합성 스윕 사전 실행 기준 — 심 가시성 1.827(0px) → 1.734(200px), 고스팅 0.02329 로 전 구간 동일]",
+  "started": "2026-12-15T00:10:25+09:00",
+  "finished": "2026-12-15T00:10:33+09:00",
+  "seed": 0,
+  "config": {
+    "detector": {
+      "kind": "sift",
+      "harris_k": 0.04,
+      "harris_grad_sigma": 1.0,
+      "harris_window_sigma": 2.0,
+      "harris_rel_threshold": 0.01,
+      "harris_nms_size": 5,
+      "n_octaves": 3,
+      "scales_per_octave": 3,
+      "sigma0": 1.6,
+      "assumed_blur": 0.5,
+      "contrast_threshold": 0.03,
+      "edge_ratio": 10.0,
+      "subpixel_refine": false,
+      "max_keypoints": 2000
+    },
+    "descriptor": {
+      "n_orient_bins": 36,
+      "window": 16,
+      "cells": 4,
+      "bins": 8,
+      "scale_adaptive_window": true,
+      "gaussian_weighting": true,
+      "trilinear_interp": true,
+      "clip_renormalize": false,
+      "orientation_parabola": false,
+      "multi_orientation": false,
+      "root_sift": false
+    },
+    "matcher": {
+      "ratio": 0.75,
+      "cross_check": false
+    },
+    "ransac": {
+      "iterations": 500,
+      "tau": 3.0,
+      "normalize": true,
+      "refit_on_inliers": true,
+      "seed": 0,
+      "min_inliers": 10
+    },
+    "warp": {
+      "direction": "inverse",
+      "interp": "bilinear"
+    },
+    "blend": {
+      "band_px": 50.0
+    },
+    "reference": "middle",
+    "frame_interval": null,
+    "max_canvas_pixels": 60000000
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.4.6",
+      "cv2": "5.0.0",
+      "matplotlib": "3.11.2"
+    },
+    "git_commit": null
+  },
+  "summary": {
+    "쌍_추정_성공": "7/7",
+    "대상_쌍": "frame_000-frame_001",
+    "겹침_화소": 1872065,
+    "정렬_오차_RMS": 0.0332
+  },
+  "n_rows": 5,
+  "rows": [
+    {
+      "band": "0 px",
+      "band_px": 0.0,
+      "seam_visibility": 2.5782,
+      "ghosting_rms": 0.0332,
+      "overlap_px": 1872065
+    },
+    {
+      "band": "10 px",
+      "band_px": 10.0,
+      "seam_visibility": 2.5448,
+      "ghosting_rms": 0.0332,
+      "overlap_px": 1872065
+    },
+    {
+      "band": "50 px",
+      "band_px": 50.0,
+      "seam_visibility": 2.4896,
+      "ghosting_rms": 0.0332,
+      "overlap_px": 1872065
+    },
+    {
+      "band": "200 px",
+      "band_px": 200.0,
+      "seam_visibility": 2.4797,
+      "ghosting_rms": 0.0332,
+      "overlap_px": 1872065
+    },
+    {
+      "band": "겹침 전체",
+      "band_px": null,
+      "seam_visibility": 2.4877,
+      "ghosting_rms": 0.0332,
+      "overlap_px": 1872065
+    }
+  ],
+  "figures": [
+    "fig_seam.png"
+  ],
+  "images": [
+    "img_overlap_0px.jpg",
+    "img_overlap_10px.jpg",
+    "img_overlap_200px.jpg",
+    "img_overlap_50px.jpg",
+    "img_overlap_full.jpg"
+  ]
+}

@@ -1,0 +1,5 @@
+﻿implemented,direction,interp,n_holes,covered_px,hole_ratio,seconds
+True,inverse,bilinear,0,3940231,0.0,0.838
+True,inverse,nearest,0,3940231,0.0,0.426
+True,forward,nearest,3088978,853164,0.78358,0.168
+True,forward,bilinear,1900258,2045911,0.48155,0.467

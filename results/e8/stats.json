@@ -1,0 +1,113 @@
+{
+  "experiment": "e8",
+  "description": "기준 프레임을 첫 번째 / 가운데로 둘 때의 면적 왜곡과 캔버스 크기",
+  "prediction": "기준을 처음(first) 프레임으로 두면 마지막 프레임의 면적 확대율이 **수십~수천 배**로 폭주하고 캔버스가 수십 Mpx 가 될 것이다. 가운데(middle)로 옮기면 양쪽 끝이 스윕의 절반씩만 떨어지므로 최대 확대율이 **대략 제곱근 수준**으로 줄어들 것이다. ★ 더 강한 주장을 하나 한다: 스윕이 90° 에 가까워지면 first 기준은 **수학적으로 불가능**해진다. 평면 투영에서 시선이 기준 광축과 90° 를 이루면 그 점은 무한원으로 날아가는데, 끝 프레임의 **바깥 모서리**는 프레임 중심보다 HFOV 의 절반만큼 더 나가 있기 때문이다. 내 촬영은 스윕 55°, HFOV 약 70° 이므로 바깥 모서리가 55 + 35 = 90° 에 **아슬아슬하게 닿는다** → first 기준에서 캔버스가 비정상적으로 커지거나 max_canvas_pixels 상한에 걸릴 것이다. middle 기준에서는 27.5 + 35 = 62.5° 로 충분히 여유가 있다. 7강 p.25 'Virtual camera rotations'. [근거: 합성 스윕 사전 실행 기준(55° 스윕) — first 는 최대 확대 15,421배 / 60.0 Mpx, middle 은 3.53배 / 1.8 Mpx]",
+  "started": "2026-12-15T00:11:39+09:00",
+  "finished": "2026-12-15T00:12:07+09:00",
+  "seed": 0,
+  "config": {
+    "detector": {
+      "kind": "sift",
+      "harris_k": 0.04,
+      "harris_grad_sigma": 1.0,
+      "harris_window_sigma": 2.0,
+      "harris_rel_threshold": 0.01,
+      "harris_nms_size": 5,
+      "n_octaves": 3,
+      "scales_per_octave": 3,
+      "sigma0": 1.6,
+      "assumed_blur": 0.5,
+      "contrast_threshold": 0.03,
+      "edge_ratio": 10.0,
+      "subpixel_refine": false,
+      "max_keypoints": 2000
+    },
+    "descriptor": {
+      "n_orient_bins": 36,
+      "window": 16,
+      "cells": 4,
+      "bins": 8,
+      "scale_adaptive_window": true,
+      "gaussian_weighting": true,
+      "trilinear_interp": true,
+      "clip_renormalize": false,
+      "orientation_parabola": false,
+      "multi_orientation": false,
+      "root_sift": false
+    },
+    "matcher": {
+      "ratio": 0.75,
+      "cross_check": false
+    },
+    "ransac": {
+      "iterations": 500,
+      "tau": 3.0,
+      "normalize": true,
+      "refit_on_inliers": true,
+      "seed": 0,
+      "min_inliers": 10
+    },
+    "warp": {
+      "direction": "inverse",
+      "interp": "bilinear"
+    },
+    "blend": {
+      "band_px": 50.0
+    },
+    "reference": "middle",
+    "frame_interval": null,
+    "max_canvas_pixels": 60000000
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.4.6",
+      "cv2": "5.0.0",
+      "matplotlib": "3.11.2"
+    },
+    "git_commit": null
+  },
+  "summary": {
+    "쌍_추정_성공": "7/7"
+  },
+  "n_rows": 2,
+  "rows": [
+    {
+      "reference": "first",
+      "reference_index": 0,
+      "first_frame_stretch": 1.0,
+      "last_frame_stretch": 9.224,
+      "max_stretch": 71.338,
+      "mean_stretch": 13.671,
+      "max_chain_error_px": 3260.205,
+      "canvas_w": 11847,
+      "canvas_h": 5065,
+      "canvas_mpx": 60.01,
+      "canvas_scale": 0.5199,
+      "canvas_clipped": true
+    },
+    {
+      "reference": "middle",
+      "reference_index": 4,
+      "first_frame_stretch": 4.291,
+      "last_frame_stretch": 1.767,
+      "max_stretch": 4.291,
+      "mean_stretch": 1.76,
+      "max_chain_error_px": 2.009,
+      "canvas_w": 4723,
+      "canvas_h": 2079,
+      "canvas_mpx": 9.82,
+      "canvas_scale": 1.0,
+      "canvas_clipped": false
+    }
+  ],
+  "figures": [
+    "fig_compare.png",
+    "fig_stretch_first.png",
+    "fig_stretch_middle.png"
+  ],
+  "images": [
+    "img_panorama_middle.jpg"
+  ]
+}

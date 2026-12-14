@@ -1,0 +1,5 @@
+﻿interval,source,exact,n_frames,n_pairs,n_pairs_ok,mean_inliers,min_inliers,mean_inlier_ratio,last_frame_error_px,max_chain_error_px,canvas_w,canvas_h,canvas_mpx,canvas_scale,canvas_clipped
+5,data/set1_frames_every5,True,103,102,102,935.9,811,0.9475,1.209,1.244,4348,1751,7.61,1.0,False
+15,data/set1_frames_every15,True,35,34,34,879.4,790,0.9402,0.728,1.2,4373,1748,7.64,1.0,False
+30,data/set1_frames_every30,True,18,17,17,795.9,679,0.9327,1.229,1.232,4327,1645,7.12,1.0,False
+60,data/set1_frames_every60,True,9,8,8,640.1,495,0.8826,1.751,1.778,4846,2193,10.63,1.0,False

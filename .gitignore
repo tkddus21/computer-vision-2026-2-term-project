@@ -1,0 +1,14 @@
+# 파이썬
+__pycache__/
+*.pyc
+.DS_Store
+
+# 특징점 캐시 — 재계산 가능하므로 제외 (122MB)
+cache/
+
+# ★ results/ 와 data/*_frames/ 는 제외하지 않는다.
+#   명세 3절이 "추출 프레임 + summary.json, 모든 실험의 통계, 체크포인트 JSON,
+#   최종 파노라마"를 제출물로 요구한다. 예전 .gitignore 가 이들을 빼고 있었다.
+
+# Word/Excel 잠금 파일 (문서를 열어두면 생긴다)
+~$*

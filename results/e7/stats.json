@@ -1,0 +1,154 @@
+{
+  "experiment": "e7",
+  "description": "프레임 간격에 따른 쌍당 인라이어 수와 마지막 프레임의 누적 오차",
+  "prediction": "프레임 간격이 커질수록 인접 쌍의 겹침이 줄어 쌍별 인라이어 수는 단조 감소하고, 간격 60 부근에서는 겹침 부족으로 일부 쌍의 추정이 실패할 것이다. ★ 마지막 프레임의 누적 오차는 **단조가 아니라 U자 모양**일 것으로 예측한다. 간격이 작으면 쌍 하나하나는 정확하지만 기준 프레임까지 곱해야 할 호모그래피가 많아져 작은 오차가 여러 번 누적되고, 간격이 크면 쌍 수는 적지만 쌍 하나하나가 부정확해진다. 두 효과가 반대 방향이므로 누적 오차를 최소로 만드는 **중간 간격이 존재**할 것이다. 515 프레임 / 30fps 짜리 내 Set 1 에서는 간격 15~30 부근이 최소일 것으로 본다. [근거: 순수 이론 예측 — 체인 길이와 쌍별 정확도의 상충. 실제 간격별 폴더는 extract_frames.py --every N 으로 따로 뽑아야 하므로 아직 실행 전이다]",
+  "started": "2026-12-15T00:10:33+09:00",
+  "finished": "2026-12-15T00:11:39+09:00",
+  "seed": 0,
+  "config": {
+    "detector": {
+      "kind": "sift",
+      "harris_k": 0.04,
+      "harris_grad_sigma": 1.0,
+      "harris_window_sigma": 2.0,
+      "harris_rel_threshold": 0.01,
+      "harris_nms_size": 5,
+      "n_octaves": 3,
+      "scales_per_octave": 3,
+      "sigma0": 1.6,
+      "assumed_blur": 0.5,
+      "contrast_threshold": 0.03,
+      "edge_ratio": 10.0,
+      "subpixel_refine": false,
+      "max_keypoints": 2000
+    },
+    "descriptor": {
+      "n_orient_bins": 36,
+      "window": 16,
+      "cells": 4,
+      "bins": 8,
+      "scale_adaptive_window": true,
+      "gaussian_weighting": true,
+      "trilinear_interp": true,
+      "clip_renormalize": false,
+      "orientation_parabola": false,
+      "multi_orientation": false,
+      "root_sift": false
+    },
+    "matcher": {
+      "ratio": 0.75,
+      "cross_check": false
+    },
+    "ransac": {
+      "iterations": 500,
+      "tau": 3.0,
+      "normalize": true,
+      "refit_on_inliers": true,
+      "seed": 0,
+      "min_inliers": 10
+    },
+    "warp": {
+      "direction": "inverse",
+      "interp": "bilinear"
+    },
+    "blend": {
+      "band_px": 50.0
+    },
+    "reference": "middle",
+    "frame_interval": null,
+    "max_canvas_pixels": 60000000
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.4.6",
+      "cv2": "5.0.0",
+      "matplotlib": "3.11.2"
+    },
+    "git_commit": null
+  },
+  "summary": {
+    "쌍_추정_성공": "8/8"
+  },
+  "n_rows": 4,
+  "rows": [
+    {
+      "interval": 5,
+      "source": "data/set1_frames_every5",
+      "exact": true,
+      "n_frames": 103,
+      "n_pairs": 102,
+      "n_pairs_ok": 102,
+      "mean_inliers": 935.9,
+      "min_inliers": 811,
+      "mean_inlier_ratio": 0.9475,
+      "last_frame_error_px": 1.209,
+      "max_chain_error_px": 1.244,
+      "canvas_w": 4348,
+      "canvas_h": 1751,
+      "canvas_mpx": 7.61,
+      "canvas_scale": 1.0,
+      "canvas_clipped": false
+    },
+    {
+      "interval": 15,
+      "source": "data/set1_frames_every15",
+      "exact": true,
+      "n_frames": 35,
+      "n_pairs": 34,
+      "n_pairs_ok": 34,
+      "mean_inliers": 879.4,
+      "min_inliers": 790,
+      "mean_inlier_ratio": 0.9402,
+      "last_frame_error_px": 0.728,
+      "max_chain_error_px": 1.2,
+      "canvas_w": 4373,
+      "canvas_h": 1748,
+      "canvas_mpx": 7.64,
+      "canvas_scale": 1.0,
+      "canvas_clipped": false
+    },
+    {
+      "interval": 30,
+      "source": "data/set1_frames_every30",
+      "exact": true,
+      "n_frames": 18,
+      "n_pairs": 17,
+      "n_pairs_ok": 17,
+      "mean_inliers": 795.9,
+      "min_inliers": 679,
+      "mean_inlier_ratio": 0.9327,
+      "last_frame_error_px": 1.229,
+      "max_chain_error_px": 1.232,
+      "canvas_w": 4327,
+      "canvas_h": 1645,
+      "canvas_mpx": 7.12,
+      "canvas_scale": 1.0,
+      "canvas_clipped": false
+    },
+    {
+      "interval": 60,
+      "source": "data/set1_frames_every60",
+      "exact": true,
+      "n_frames": 9,
+      "n_pairs": 8,
+      "n_pairs_ok": 8,
+      "mean_inliers": 640.1,
+      "min_inliers": 495,
+      "mean_inlier_ratio": 0.8826,
+      "last_frame_error_px": 1.751,
+      "max_chain_error_px": 1.778,
+      "canvas_w": 4846,
+      "canvas_h": 2193,
+      "canvas_mpx": 10.63,
+      "canvas_scale": 1.0,
+      "canvas_clipped": false
+    }
+  ],
+  "figures": [
+    "fig_drift.png",
+    "fig_inliers.png"
+  ],
+  "images": []
+}

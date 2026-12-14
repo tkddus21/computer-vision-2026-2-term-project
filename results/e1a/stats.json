@@ -1,0 +1,356 @@
+{
+  "experiment": "e1a",
+  "description": "Harris(고정 스케일) vs SIFT 검출기 — 같은 디스크립터로 정확 매칭 수 비교",
+  "prediction": "고정 16×16 **픽셀** 창에서는 Harris 와 SIFT 가 둘 다 축소 쌍에서 무너져 정확 매칭이 한 자릿수에 머물고, 두 검출기의 차이도 거의 없을 것이다. 창 폭을 3σ 로 비례시키면 SIFT 만 회복해 1.5× 에서 100개 이상이 되고 Harris 는 여전히 한 자릿수에 머물 것이다. Harris 는 σ 를 추정하지 않아 모든 키포인트에 σ = harris_window_sigma = 2.0 이 박혀 있으므로, 창을 비례시켜도 쓸 σ 자체가 없기 때문이다. 즉 6강 p.60 의 '스케일 불변 검출' 은 검출기만으로 성립하지 않고 **디스크립터가 그 σ 를 실제로 써야** 완성된다 — 이것이 E1a 에서 하고 싶은 주장이다. 인접 프레임 쌍은 스케일 변화가 작으므로 두 검출기의 차이가 축소 쌍보다 뚜렷하게 작을 것이다. [근거: 합성 스윕 사전 실행 기준 — 1.5× 축소에서 고정창 SIFT 3 / Harris 0, 비례창 SIFT 148 / Harris 1]",
+  "started": "2026-12-15T00:08:27+09:00",
+  "finished": "2026-12-15T00:08:39+09:00",
+  "seed": 0,
+  "config": {
+    "detector": {
+      "kind": "sift",
+      "harris_k": 0.04,
+      "harris_grad_sigma": 1.0,
+      "harris_window_sigma": 2.0,
+      "harris_rel_threshold": 0.01,
+      "harris_nms_size": 5,
+      "n_octaves": 3,
+      "scales_per_octave": 3,
+      "sigma0": 1.6,
+      "assumed_blur": 0.5,
+      "contrast_threshold": 0.03,
+      "edge_ratio": 10.0,
+      "subpixel_refine": false,
+      "max_keypoints": 2000
+    },
+    "descriptor": {
+      "n_orient_bins": 36,
+      "window": 16,
+      "cells": 4,
+      "bins": 8,
+      "scale_adaptive_window": true,
+      "gaussian_weighting": true,
+      "trilinear_interp": true,
+      "clip_renormalize": false,
+      "orientation_parabola": false,
+      "multi_orientation": false,
+      "root_sift": false
+    },
+    "matcher": {
+      "ratio": 0.75,
+      "cross_check": false
+    },
+    "ransac": {
+      "iterations": 500,
+      "tau": 3.0,
+      "normalize": true,
+      "refit_on_inliers": true,
+      "seed": 0,
+      "min_inliers": 10
+    },
+    "warp": {
+      "direction": "inverse",
+      "interp": "bilinear"
+    },
+    "blend": {
+      "band_px": 50.0
+    },
+    "reference": "middle",
+    "frame_interval": null,
+    "max_canvas_pixels": 60000000
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.4.6",
+      "cv2": "5.0.0",
+      "matplotlib": "3.11.2"
+    },
+    "git_commit": null
+  },
+  "summary": {
+    "reference_frame": "frame_004",
+    "harris_16x16고정_축소쌍_정확매칭_합": 32,
+    "harris_16x16고정_축소쌍_평균정밀도": 0.331,
+    "sift_16x16고정_축소쌍_정확매칭_합": 22,
+    "sift_16x16고정_축소쌍_평균정밀도": 0.1042,
+    "harris_3σ비례_축소쌍_정확매칭_합": 50,
+    "harris_3σ비례_축소쌍_평균정밀도": 0.3658,
+    "sift_3σ비례_축소쌍_정확매칭_합": 528,
+    "sift_3σ비례_축소쌍_평균정밀도": 0.6783,
+    "축소쌍_정확매칭_SIFT빼기Harris_고정창": -10,
+    "축소쌍_정확매칭_SIFT빼기Harris_비례창": 478
+  },
+  "n_rows": 24,
+  "rows": [
+    {
+      "detector": "harris",
+      "window": "16x16고정",
+      "pair": "축소 1.5×",
+      "ground_truth": true,
+      "n_kp_a": 697,
+      "n_kp_b": 374,
+      "n_matches": 43,
+      "n_correct": 26,
+      "precision": 0.6047
+    },
+    {
+      "detector": "harris",
+      "window": "16x16고정",
+      "pair": "축소 2.0×",
+      "ground_truth": true,
+      "n_kp_a": 697,
+      "n_kp_b": 241,
+      "n_matches": 19,
+      "n_correct": 5,
+      "precision": 0.2632
+    },
+    {
+      "detector": "harris",
+      "window": "16x16고정",
+      "pair": "축소 3.0×",
+      "ground_truth": true,
+      "n_kp_a": 697,
+      "n_kp_b": 107,
+      "n_matches": 8,
+      "n_correct": 1,
+      "precision": 0.125
+    },
+    {
+      "detector": "harris",
+      "window": "16x16고정",
+      "pair": "인접 frame_000-frame_001",
+      "ground_truth": false,
+      "n_kp_a": 1144,
+      "n_kp_b": 884,
+      "n_matches": 343,
+      "n_correct": 282,
+      "precision": 0.8222
+    },
+    {
+      "detector": "harris",
+      "window": "16x16고정",
+      "pair": "인접 frame_001-frame_002",
+      "ground_truth": false,
+      "n_kp_a": 884,
+      "n_kp_b": 882,
+      "n_matches": 348,
+      "n_correct": 291,
+      "precision": 0.8362
+    },
+    {
+      "detector": "harris",
+      "window": "16x16고정",
+      "pair": "인접 frame_002-frame_003",
+      "ground_truth": false,
+      "n_kp_a": 882,
+      "n_kp_b": 759,
+      "n_matches": 321,
+      "n_correct": 255,
+      "precision": 0.7944
+    },
+    {
+      "detector": "sift",
+      "window": "16x16고정",
+      "pair": "축소 1.5×",
+      "ground_truth": true,
+      "n_kp_a": 1618,
+      "n_kp_b": 578,
+      "n_matches": 72,
+      "n_correct": 21,
+      "precision": 0.2917
+    },
+    {
+      "detector": "sift",
+      "window": "16x16고정",
+      "pair": "축소 2.0×",
+      "ground_truth": true,
+      "n_kp_a": 1618,
+      "n_kp_b": 276,
+      "n_matches": 48,
+      "n_correct": 1,
+      "precision": 0.0208
+    },
+    {
+      "detector": "sift",
+      "window": "16x16고정",
+      "pair": "축소 3.0×",
+      "ground_truth": true,
+      "n_kp_a": 1618,
+      "n_kp_b": 123,
+      "n_matches": 70,
+      "n_correct": 0,
+      "precision": 0.0
+    },
+    {
+      "detector": "sift",
+      "window": "16x16고정",
+      "pair": "인접 frame_000-frame_001",
+      "ground_truth": false,
+      "n_kp_a": 1580,
+      "n_kp_b": 1342,
+      "n_matches": 507,
+      "n_correct": 426,
+      "precision": 0.8402
+    },
+    {
+      "detector": "sift",
+      "window": "16x16고정",
+      "pair": "인접 frame_001-frame_002",
+      "ground_truth": false,
+      "n_kp_a": 1342,
+      "n_kp_b": 1383,
+      "n_matches": 494,
+      "n_correct": 424,
+      "precision": 0.8583
+    },
+    {
+      "detector": "sift",
+      "window": "16x16고정",
+      "pair": "인접 frame_002-frame_003",
+      "ground_truth": false,
+      "n_kp_a": 1383,
+      "n_kp_b": 1379,
+      "n_matches": 543,
+      "n_correct": 477,
+      "precision": 0.8785
+    },
+    {
+      "detector": "harris",
+      "window": "3σ비례",
+      "pair": "축소 1.5×",
+      "ground_truth": true,
+      "n_kp_a": 697,
+      "n_kp_b": 374,
+      "n_matches": 66,
+      "n_correct": 42,
+      "precision": 0.6364
+    },
+    {
+      "detector": "harris",
+      "window": "3σ비례",
+      "pair": "축소 2.0×",
+      "ground_truth": true,
+      "n_kp_a": 697,
+      "n_kp_b": 241,
+      "n_matches": 23,
+      "n_correct": 6,
+      "precision": 0.2609
+    },
+    {
+      "detector": "harris",
+      "window": "3σ비례",
+      "pair": "축소 3.0×",
+      "ground_truth": true,
+      "n_kp_a": 697,
+      "n_kp_b": 107,
+      "n_matches": 10,
+      "n_correct": 2,
+      "precision": 0.2
+    },
+    {
+      "detector": "harris",
+      "window": "3σ비례",
+      "pair": "인접 frame_000-frame_001",
+      "ground_truth": false,
+      "n_kp_a": 1144,
+      "n_kp_b": 884,
+      "n_matches": 401,
+      "n_correct": 343,
+      "precision": 0.8554
+    },
+    {
+      "detector": "harris",
+      "window": "3σ비례",
+      "pair": "인접 frame_001-frame_002",
+      "ground_truth": false,
+      "n_kp_a": 884,
+      "n_kp_b": 882,
+      "n_matches": 414,
+      "n_correct": 361,
+      "precision": 0.872
+    },
+    {
+      "detector": "harris",
+      "window": "3σ비례",
+      "pair": "인접 frame_002-frame_003",
+      "ground_truth": false,
+      "n_kp_a": 882,
+      "n_kp_b": 759,
+      "n_matches": 364,
+      "n_correct": 299,
+      "precision": 0.8214
+    },
+    {
+      "detector": "sift",
+      "window": "3σ비례",
+      "pair": "축소 1.5×",
+      "ground_truth": true,
+      "n_kp_a": 1618,
+      "n_kp_b": 578,
+      "n_matches": 416,
+      "n_correct": 331,
+      "precision": 0.7957
+    },
+    {
+      "detector": "sift",
+      "window": "3σ비례",
+      "pair": "축소 2.0×",
+      "ground_truth": true,
+      "n_kp_a": 1618,
+      "n_kp_b": 276,
+      "n_matches": 186,
+      "n_correct": 144,
+      "precision": 0.7742
+    },
+    {
+      "detector": "sift",
+      "window": "3σ비례",
+      "pair": "축소 3.0×",
+      "ground_truth": true,
+      "n_kp_a": 1618,
+      "n_kp_b": 123,
+      "n_matches": 114,
+      "n_correct": 53,
+      "precision": 0.4649
+    },
+    {
+      "detector": "sift",
+      "window": "3σ비례",
+      "pair": "인접 frame_000-frame_001",
+      "ground_truth": false,
+      "n_kp_a": 1580,
+      "n_kp_b": 1342,
+      "n_matches": 653,
+      "n_correct": 560,
+      "precision": 0.8576
+    },
+    {
+      "detector": "sift",
+      "window": "3σ비례",
+      "pair": "인접 frame_001-frame_002",
+      "ground_truth": false,
+      "n_kp_a": 1342,
+      "n_kp_b": 1383,
+      "n_matches": 640,
+      "n_correct": 558,
+      "precision": 0.8719
+    },
+    {
+      "detector": "sift",
+      "window": "3σ비례",
+      "pair": "인접 frame_002-frame_003",
+      "ground_truth": false,
+      "n_kp_a": 1383,
+      "n_kp_b": 1379,
+      "n_matches": 675,
+      "n_correct": 612,
+      "precision": 0.9067
+    }
+  ],
+  "figures": [
+    "fig_correct_matches.png",
+    "fig_precision.png"
+  ],
+  "images": []
+}

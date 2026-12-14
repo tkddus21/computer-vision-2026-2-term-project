@@ -1,0 +1,455 @@
+{
+  "experiment": "e1b",
+  "description": "강의 그대로의 SIFT 디스크립터에 개선을 하나씩 더하고, 최종본에서 하나씩 빼기",
+  "prediction": "기여도 순위는 scale_window >> multi_ori > trilinear >> 나머지가 될 것이다. clip02 와 rootsift 는 조명 변화가 거의 없는 내 데이터에서 정확 매칭 **수**는 거의 바꾸지 않되 **정밀도**는 올릴 것이다 (둘 다 디스크립터 분포를 고르게 만드는 것이지 새 대응을 만들어내지는 않기 때문). edge_reject 와 subpixel 은 정확 매칭 **총량을 감소**시킬 것이다 — 둘 다 키포인트를 걸러내는 장치라 분모가 줄기 때문이고, 대신 정밀도는 올라갈 것이다. 따라서 '개선'을 정확 매칭 수로만 재면 이 둘은 손해로 보이지만 정밀도로 재면 이득으로 보인다. 어느 지표를 쓰느냐가 결론을 뒤집는다는 점을 보고서에 쓸 것. 최종본에서 하나씩 제거하는 단계에서는 scale_window 제거가 가장 큰 하락을 낳고, subpixel 제거는 오히려 **상승**할 것이다. [근거: 합성 스윕 사전 실행 기준 — 누적 추가 시 scale_window +468, multi_ori +482, trilinear +228, clip02 ~0, rootsift +4, edge_reject -288, subpixel -347]",
+  "started": "2026-12-15T00:08:39+09:00",
+  "finished": "2026-12-15T00:10:19+09:00",
+  "seed": 0,
+  "config": {
+    "detector": {
+      "kind": "sift",
+      "harris_k": 0.04,
+      "harris_grad_sigma": 1.0,
+      "harris_window_sigma": 2.0,
+      "harris_rel_threshold": 0.01,
+      "harris_nms_size": 5,
+      "n_octaves": 3,
+      "scales_per_octave": 3,
+      "sigma0": 1.6,
+      "assumed_blur": 0.5,
+      "contrast_threshold": 0.03,
+      "edge_ratio": null,
+      "subpixel_refine": false,
+      "max_keypoints": 2000
+    },
+    "descriptor": {
+      "n_orient_bins": 36,
+      "window": 16,
+      "cells": 4,
+      "bins": 8,
+      "scale_adaptive_window": false,
+      "gaussian_weighting": false,
+      "trilinear_interp": false,
+      "clip_renormalize": false,
+      "orientation_parabola": false,
+      "multi_orientation": false,
+      "root_sift": false
+    },
+    "matcher": {
+      "ratio": 0.75,
+      "cross_check": false
+    },
+    "ransac": {
+      "iterations": 500,
+      "tau": 3.0,
+      "normalize": true,
+      "refit_on_inliers": true,
+      "seed": 0,
+      "min_inliers": 10
+    },
+    "warp": {
+      "direction": "inverse",
+      "interp": "bilinear"
+    },
+    "blend": {
+      "band_px": 50.0
+    },
+    "reference": "middle",
+    "frame_interval": null,
+    "max_canvas_pixels": 60000000
+  },
+  "environment": {
+    "python": "3.11.18",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.4.6",
+      "cv2": "5.0.0",
+      "matplotlib": "3.11.2"
+    },
+    "git_commit": null
+  },
+  "summary": {
+    "reference_frame": "frame_004",
+    "개선_목록": [
+      {
+        "key": "scale_window",
+        "제목": "셀 폭을 3σ 로 — 스케일 비례 창",
+        "출처": "Lowe (2004) §6.1",
+        "동기": "강의 버전(명세 2.2절)은 16×16 **픽셀 고정** 창이라 σ=12.8 인 키포인트도 σ=2.0 인 키포인트와 같은 크기 창을 쓴다. 축소 쌍에서 같은 물리적 구조가 다른 픽셀 크기로 보이는데 창은 그대로라 디스크립터가 달라진다"
+      },
+      {
+        "key": "gauss_window",
+        "제목": "16×16 창 가우시안 가중",
+        "출처": "Lowe (2004) §6.1",
+        "동기": "창 가장자리 그래디언트가 중심과 같은 비중이라, 키포인트가 1~2px 흔들리면 디스크립터가 크게 바뀐다"
+      },
+      {
+        "key": "trilinear",
+        "제목": "셀·방향 bin 삼선형 보간",
+        "출처": "Lowe (2004) §6.1",
+        "동기": "표본이 셀 경계를 넘을 때 히스토그램이 계단처럼 점프한다 — 축소 쌍에서 특히 심함"
+      },
+      {
+        "key": "clip02",
+        "제목": "정규화 → 0.2 클리핑 → 재정규화",
+        "출처": "Lowe (2004) §6.1",
+        "동기": "강한 그래디언트 몇 개가 디스크립터를 지배해 조명/대비 변화에 약하다"
+      },
+      {
+        "key": "ori_parabola",
+        "제목": "방향 히스토그램 포물선 보간",
+        "출처": "Lowe (2004) §5",
+        "동기": "36-bin 은 10° 해상도라 주방향이 양자화된다 — 15°/30° 회전에서 오차가 누적"
+      },
+      {
+        "key": "multi_ori",
+        "제목": "80% 이상 피크마다 키포인트 복제",
+        "출처": "Lowe (2004) §5",
+        "동기": "주방향이 애매한 키포인트(피크가 둘)에서 방향이 쌍마다 다르게 뽑혀 매칭 실패"
+      },
+      {
+        "key": "rootsift",
+        "제목": "RootSIFT (L1 정규화 후 sqrt)",
+        "출처": "Arandjelović & Zisserman (CVPR 2012)",
+        "동기": "유클리드 거리가 큰 성분에 과하게 좌우된다"
+      },
+      {
+        "key": "edge_reject",
+        "제목": "헤시안 주곡률비로 엣지 응답 제거",
+        "출처": "Lowe (2004) §4.1",
+        "동기": "직선 모서리 위에 키포인트가 줄줄이 잡히는데 선 방향 위치가 불안정하다"
+      },
+      {
+        "key": "subpixel",
+        "제목": "테일러 전개 부화소 위치 보정",
+        "출처": "Lowe (2004) §4",
+        "동기": "정수 격자 위치라 축소 쌍에서 2px 허용오차를 그냥 넘겨버린다"
+      }
+    ],
+    "최종_설정": {
+      "detector": {
+        "kind": "sift",
+        "harris_k": 0.04,
+        "harris_grad_sigma": 1.0,
+        "harris_window_sigma": 2.0,
+        "harris_rel_threshold": 0.01,
+        "harris_nms_size": 5,
+        "n_octaves": 3,
+        "scales_per_octave": 3,
+        "sigma0": 1.6,
+        "assumed_blur": 0.5,
+        "contrast_threshold": 0.03,
+        "edge_ratio": 10.0,
+        "subpixel_refine": true,
+        "max_keypoints": 2000
+      },
+      "descriptor": {
+        "n_orient_bins": 36,
+        "window": 16,
+        "cells": 4,
+        "bins": 8,
+        "scale_adaptive_window": true,
+        "gaussian_weighting": true,
+        "trilinear_interp": true,
+        "clip_renormalize": true,
+        "orientation_parabola": true,
+        "multi_orientation": true,
+        "root_sift": true
+      },
+      "matcher": {
+        "ratio": 0.75,
+        "cross_check": false
+      },
+      "ransac": {
+        "iterations": 500,
+        "tau": 3.0,
+        "normalize": true,
+        "refit_on_inliers": true,
+        "seed": 0,
+        "min_inliers": 10
+      },
+      "warp": {
+        "direction": "inverse",
+        "interp": "bilinear"
+      },
+      "blend": {
+        "band_px": 50.0
+      },
+      "reference": "middle",
+      "frame_interval": null,
+      "max_canvas_pixels": 60000000
+    },
+    "최종_정확매칭": 3252,
+    "최종_정밀도": 0.9467,
+    "기준선_대비_정확매칭_증가": 1371,
+    "도움이_안_된_개선": [
+      "clip02",
+      "edge_reject",
+      "subpixel"
+    ]
+  },
+  "n_rows": 19,
+  "rows": [
+    {
+      "stage": "기준선",
+      "key": "-",
+      "title": "강의 그대로",
+      "source": "-",
+      "n_matches": 2190,
+      "n_correct": 1881,
+      "precision": 0.8589,
+      "축소_정확": 16,
+      "회전_정확": 1865,
+      "delta_correct": 0,
+      "delta_precision": 0.0
+    },
+    {
+      "stage": "누적 추가",
+      "key": "scale_window",
+      "title": "셀 폭을 3σ 로 — 스케일 비례 창",
+      "source": "Lowe (2004) §6.1",
+      "motivation": "강의 버전(명세 2.2절)은 16×16 **픽셀 고정** 창이라 σ=12.8 인 키포인트도 σ=2.0 인 키포인트와 같은 크기 창을 쓴다. 축소 쌍에서 같은 물리적 구조가 다른 픽셀 크기로 보이는데 창은 그대로라 디스크립터가 달라진다",
+      "n_matches": 2997,
+      "n_correct": 2695,
+      "precision": 0.8992,
+      "축소_정확": 606,
+      "회전_정확": 2089,
+      "delta_correct": 814,
+      "delta_precision": 0.0403
+    },
+    {
+      "stage": "누적 추가",
+      "key": "gauss_window",
+      "title": "16×16 창 가우시안 가중",
+      "source": "Lowe (2004) §6.1",
+      "motivation": "창 가장자리 그래디언트가 중심과 같은 비중이라, 키포인트가 1~2px 흔들리면 디스크립터가 크게 바뀐다",
+      "n_matches": 2991,
+      "n_correct": 2672,
+      "precision": 0.8933,
+      "축소_정확": 611,
+      "회전_정확": 2061,
+      "delta_correct": -23,
+      "delta_precision": -0.0059
+    },
+    {
+      "stage": "누적 추가",
+      "key": "trilinear",
+      "title": "셀·방향 bin 삼선형 보간",
+      "source": "Lowe (2004) §6.1",
+      "motivation": "표본이 셀 경계를 넘을 때 히스토그램이 계단처럼 점프한다 — 축소 쌍에서 특히 심함",
+      "n_matches": 3528,
+      "n_correct": 3110,
+      "precision": 0.8815,
+      "축소_정확": 653,
+      "회전_정확": 2457,
+      "delta_correct": 438,
+      "delta_precision": -0.0118
+    },
+    {
+      "stage": "누적 추가",
+      "key": "clip02",
+      "title": "정규화 → 0.2 클리핑 → 재정규화",
+      "source": "Lowe (2004) §6.1",
+      "motivation": "강한 그래디언트 몇 개가 디스크립터를 지배해 조명/대비 변화에 약하다",
+      "n_matches": 3477,
+      "n_correct": 3098,
+      "precision": 0.891,
+      "축소_정확": 657,
+      "회전_정확": 2441,
+      "delta_correct": -12,
+      "delta_precision": 0.0095
+    },
+    {
+      "stage": "누적 추가",
+      "key": "ori_parabola",
+      "title": "방향 히스토그램 포물선 보간",
+      "source": "Lowe (2004) §5",
+      "motivation": "36-bin 은 10° 해상도라 주방향이 양자화된다 — 15°/30° 회전에서 오차가 누적",
+      "n_matches": 3702,
+      "n_correct": 3317,
+      "precision": 0.896,
+      "축소_정확": 692,
+      "회전_정확": 2625,
+      "delta_correct": 219,
+      "delta_precision": 0.005
+    },
+    {
+      "stage": "누적 추가",
+      "key": "multi_ori",
+      "title": "80% 이상 피크마다 키포인트 복제",
+      "source": "Lowe (2004) §5",
+      "motivation": "주방향이 애매한 키포인트(피크가 둘)에서 방향이 쌍마다 다르게 뽑혀 매칭 실패",
+      "n_matches": 4779,
+      "n_correct": 4316,
+      "precision": 0.9031,
+      "축소_정확": 929,
+      "회전_정확": 3387,
+      "delta_correct": 999,
+      "delta_precision": 0.0071
+    },
+    {
+      "stage": "누적 추가",
+      "key": "rootsift",
+      "title": "RootSIFT (L1 정규화 후 sqrt)",
+      "source": "Arandjelović & Zisserman (CVPR 2012)",
+      "motivation": "유클리드 거리가 큰 성분에 과하게 좌우된다",
+      "n_matches": 4815,
+      "n_correct": 4414,
+      "precision": 0.9167,
+      "축소_정확": 955,
+      "회전_정확": 3459,
+      "delta_correct": 98,
+      "delta_precision": 0.0136
+    },
+    {
+      "stage": "누적 추가",
+      "key": "edge_reject",
+      "title": "헤시안 주곡률비로 엣지 응답 제거",
+      "source": "Lowe (2004) §4.1",
+      "motivation": "직선 모서리 위에 키포인트가 줄줄이 잡히는데 선 방향 위치가 불안정하다",
+      "n_matches": 4851,
+      "n_correct": 4551,
+      "precision": 0.9382,
+      "축소_정확": 804,
+      "회전_정확": 3747,
+      "delta_correct": 137,
+      "delta_precision": 0.0215
+    },
+    {
+      "stage": "누적 추가",
+      "key": "subpixel",
+      "title": "테일러 전개 부화소 위치 보정",
+      "source": "Lowe (2004) §4",
+      "motivation": "정수 격자 위치라 축소 쌍에서 2px 허용오차를 그냥 넘겨버린다",
+      "n_matches": 3435,
+      "n_correct": 3252,
+      "precision": 0.9467,
+      "축소_정확": 512,
+      "회전_정확": 2740,
+      "delta_correct": -1299,
+      "delta_precision": 0.0085
+    },
+    {
+      "stage": "개별 제거",
+      "key": "scale_window",
+      "title": "셀 폭을 3σ 로 — 스케일 비례 창",
+      "source": "Lowe (2004) §6.1",
+      "n_matches": 2921,
+      "n_correct": 2787,
+      "precision": 0.9541,
+      "축소_정확": 43,
+      "회전_정확": 2744,
+      "delta_correct": -465,
+      "delta_precision": 0.0074
+    },
+    {
+      "stage": "개별 제거",
+      "key": "gauss_window",
+      "title": "16×16 창 가우시안 가중",
+      "source": "Lowe (2004) §6.1",
+      "n_matches": 3429,
+      "n_correct": 3248,
+      "precision": 0.9472,
+      "축소_정확": 512,
+      "회전_정확": 2736,
+      "delta_correct": -4,
+      "delta_precision": 0.0005
+    },
+    {
+      "stage": "개별 제거",
+      "key": "trilinear",
+      "title": "셀·방향 bin 삼선형 보간",
+      "source": "Lowe (2004) §6.1",
+      "n_matches": 3081,
+      "n_correct": 2990,
+      "precision": 0.9705,
+      "축소_정확": 430,
+      "회전_정확": 2560,
+      "delta_correct": -262,
+      "delta_precision": 0.0238
+    },
+    {
+      "stage": "개별 제거",
+      "key": "clip02",
+      "title": "정규화 → 0.2 클리핑 → 재정규화",
+      "source": "Lowe (2004) §6.1",
+      "n_matches": 3458,
+      "n_correct": 3257,
+      "precision": 0.9419,
+      "축소_정확": 513,
+      "회전_정확": 2744,
+      "delta_correct": 5,
+      "delta_precision": -0.0048
+    },
+    {
+      "stage": "개별 제거",
+      "key": "ori_parabola",
+      "title": "방향 히스토그램 포물선 보간",
+      "source": "Lowe (2004) §5",
+      "n_matches": 3269,
+      "n_correct": 3072,
+      "precision": 0.9397,
+      "축소_정확": 482,
+      "회전_정확": 2590,
+      "delta_correct": -180,
+      "delta_precision": -0.007
+    },
+    {
+      "stage": "개별 제거",
+      "key": "multi_ori",
+      "title": "80% 이상 피크마다 키포인트 복제",
+      "source": "Lowe (2004) §5",
+      "n_matches": 2522,
+      "n_correct": 2343,
+      "precision": 0.929,
+      "축소_정확": 351,
+      "회전_정확": 1992,
+      "delta_correct": -909,
+      "delta_precision": -0.0177
+    },
+    {
+      "stage": "개별 제거",
+      "key": "rootsift",
+      "title": "RootSIFT (L1 정규화 후 sqrt)",
+      "source": "Arandjelović & Zisserman (CVPR 2012)",
+      "n_matches": 3458,
+      "n_correct": 3235,
+      "precision": 0.9355,
+      "축소_정확": 506,
+      "회전_정확": 2729,
+      "delta_correct": -17,
+      "delta_precision": -0.0112
+    },
+    {
+      "stage": "개별 제거",
+      "key": "edge_reject",
+      "title": "헤시안 주곡률비로 엣지 응답 제거",
+      "source": "Lowe (2004) §4.1",
+      "n_matches": 3965,
+      "n_correct": 3710,
+      "precision": 0.9357,
+      "축소_정확": 599,
+      "회전_정확": 3111,
+      "delta_correct": 458,
+      "delta_precision": -0.011
+    },
+    {
+      "stage": "개별 제거",
+      "key": "subpixel",
+      "title": "테일러 전개 부화소 위치 보정",
+      "source": "Lowe (2004) §4",
+      "n_matches": 4851,
+      "n_correct": 4551,
+      "precision": 0.9382,
+      "축소_정확": 804,
+      "회전_정확": 3747,
+      "delta_correct": 1299,
+      "delta_precision": -0.0085
+    }
+  ],
+  "figures": [
+    "fig_ablation.png",
+    "fig_cumulative.png"
+  ],
+  "images": []
+}
