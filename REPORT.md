@@ -400,6 +400,8 @@ Claude (Claude Code) 를 **파이프라인 전 단계의 구현**과 실험 스�
 | `python run.py --panorama --reference middle` | 최종 파노라마 |
 | `python tools/build_report.py` | 이 보고서를 PDF·Word 로 생성 |
 
+교수님 제공 `extract_frames.py`·`test_pairs.py` 는 재배포하지 않았으므로 `term_project/` 의 **부모 폴더**에 두어야 한다 (`cvpano/__init__.py` 의 `REPO_ROOT = PROJECT_DIR.parent`). E1a·E1b 는 `test_pairs.py` 의 `downscaled_copy`/`rotated_copy`/`correct_matches` 와 상수 `FACTORS`/`ANGLES` 를 그대로 import 해 채점하므로, 이 파일 없이는 두 실험이 실행되지 않는다. 두 실험의 정확 매칭 수치는 전부 제공된 채점기가 낸 값이고 자체 채점 코드는 없다.
+
 제출물: `results/e{1a,1b,2,…,9}/{stats.json, table.csv, fig_*.png}`, `data/*/summary.json`, `data/checkpoints{,_set2}.json`, `results/panorama_set1_middle/panorama.jpg`. 원본 영상은 `data/videos/` 에 함께 담았다 (set1 75 MB, set2 53 MB — 둘 다 GitHub 파일 한도 미만).
 
 ## 참고문헌

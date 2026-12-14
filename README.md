@@ -13,6 +13,34 @@ pip install -r requirements.txt     # numpy, opencv-python, matplotlib
 
 `scipy` 의존이 없는 것은 의도적이다 — 컨볼루션·거리 변환을 직접 구현했다는 뜻이다.
 
+### ★ 교수님 제공 스크립트 배치
+
+`extract_frames.py` 와 `test_pairs.py` 는 **이 저장소에 포함돼 있지 않다.** 교수님이 제공한
+파일이라 재배포하지 않았다. 아래처럼 **`term_project/` 의 부모 폴더**에 두어야 한다.
+
+```
+실습/                        ← 여기에 교수님 제공 파일 2개
+  extract_frames.py          프레임 추출 + 촬영 조건 검증
+  test_pairs.py              E1a·E1b 채점기
+  term_project/              ← 이 저장소
+    run.py
+    cvpano/ experiments/ tools/ data/ results/
+```
+
+경로 규약은 [`cvpano/__init__.py`](cvpano/__init__.py) 의 `REPO_ROOT = PROJECT_DIR.parent`
+한 줄이 정한다. 두 파일은 **복사하거나 수정하지 않고** 그 자리에서 불러온다.
+
+- `extract_frames.py` — 프레임 추출 전용. 파이프라인 코드는 이 파일을 import 하지 않는다.
+- `test_pairs.py` — `experiments/__init__.py` 의 `import_test_pairs()` 가 `sys.path` 에
+  부모 폴더를 넣고 import 한다. **E1a·E1b 는 이 파일 없이는 실행되지 않는다** —
+  `downscaled_copy` / `rotated_copy` / `correct_matches` 와 상수 `FACTORS` / `ANGLES`
+  를 전부 여기서 가져온다. 배율·각도를 하드코딩하지 않은 것은 의도적이다(명세가 요구하는
+  "같은 배율·각도로 비교" 조건이 구조적으로 깨질 수 없게 하려고).
+  없으면 배치 안내가 담긴 `ImportError` 가 난다.
+
+즉 **E1a 의 정확 매칭 비율과 E1b 의 정확 매칭 개수는 전부 교수님 채점기가 낸 수치**이고,
+자체 채점 코드는 없다.
+
 ## 빠른 시작
 
 ```bash
@@ -93,6 +121,9 @@ done
 ## 구조
 
 ```
+../extract_frames.py   ★ 교수님 제공 — 저장소 밖, 부모 폴더에 둘 것
+../test_pairs.py       ★ 교수님 제공 — E1a·E1b 가 import 한다
+
 cvpano/
   config.py      모든 실험 변수를 담은 dataclass — 실험은 필드 하나만 바꾼다
   imageio.py     프레임 입출력, 색 변환 (cv2 는 여기까지만)
