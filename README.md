@@ -146,7 +146,7 @@ tools/
   pick_points.py   체크포인트 클릭 입력
 data/              프레임 · summary.json · 체크포인트 JSON
 results/           실험별 stats.json · table.csv · 그림 · 최종 파노라마
-REPORT.md / REPORT.pdf   보고서 원본 · 제출본
+REPORT.md / REPORT.pdf / REPORT.docx   보고서 원본 · 제출본 · Word 판
 ```
 
 ## 안전장치
