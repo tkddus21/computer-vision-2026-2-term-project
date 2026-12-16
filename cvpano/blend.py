@@ -2,8 +2,6 @@
 
 E6: band_px 를 0 / 10 / 50 / 200 / None(겹침 전체) 으로 바꿔
 심 가시성과 고스팅을 비교한다.
-
-앞쪽 두 함수가 스텁이고, 뒤쪽 지표 두 개는 완성되어 있다.
 """
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """파노라마 프로젝트 단일 진입점.
 
-명세 3절: "각 실험이 커맨드라인 플래그 하나로 재현 가능할 것."
+각 실험이 커맨드라인 플래그 하나로 재현된다.
 
     python run.py --selftest                 # 촬영 전에도 배관 검증 (합성 데이터)
     python run.py --exp e3                   # 실험 하나
@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import numpy as np
 
-from cvpano import NotYetImplemented, PROJECT_DIR, cache
+from cvpano import PROJECT_DIR, cache
 from cvpano.config import PipelineConfig
 from cvpano.imageio import save_image
 from experiments import Context, EXPERIMENT_IDS, get_experiment
@@ -31,13 +31,11 @@ from experiments import Context, EXPERIMENT_IDS, get_experiment
 
 # ──────────────────────────────── 자기검증 ────────────────────────────────
 def _probe(name, fn, check=None):
-    """스텁 하나를 호출해 보고 (상태, 메시지) 를 돌려준다."""
+    """단계 함수 하나를 작은 입력으로 호출해 (상태, 메시지) 를 돌려준다."""
     try:
         out = fn()
-    except NotYetImplemented:
-        return "todo", "아직 비어 있음"
     except NotImplementedError as exc:
-        return "todo", str(exc).split("\n")[0]
+        return "todo", str(exc).split("\n")[0] or "미구현"
     except Exception as exc:
         return "fail", f"{type(exc).__name__}: {exc}"
     if check:
@@ -53,8 +51,8 @@ def _probe(name, fn, check=None):
 def selftest(verbose: bool = True) -> int:
     """촬영 전에도 돌아가는 단계별 점검.
 
-    각 스텁을 작은 입력으로 호출해 ✓ / 미구현 / 실패 를 표로 보여주고,
-    **다음에 채워야 할 함수**를 알려준다.
+    각 단계 함수를 작은 입력으로 호출해 ✓ / 실패 를 표로 보여준 뒤,
+    합성 스윕으로 끝에서 끝까지 돌려 추정한 H 를 정답과 비교한다.
     """
     from cvpano import blend, describe, detect, filters, homography, match, warp
     from cvpano.config import DetectorConfig, DescriptorConfig, MatchConfig, RansacConfig
@@ -143,7 +141,7 @@ def selftest(verbose: bool = True) -> int:
     print(f"  통과 {counts['ok']}   미구현 {counts['todo']}   실패 {counts['fail']}")
 
     if counts["todo"] or counts["fail"]:
-        print(f"\n다음에 채울 함수:  {todo_first}")
+        print(f"\n먼저 확인할 함수:  {todo_first}")
         print("  해당 함수의 docstring 에 수식·배열 shape·함정이 적혀 있습니다.")
         print("  채운 뒤 다시:  python run.py --selftest")
         return 1
@@ -319,10 +317,6 @@ def main(argv=None) -> int:
     if a.panorama:
         try:
             return run_panorama(ctx, a.set)
-        except NotYetImplemented as exc:
-            print(f"\n중단 — {exc}")
-            print("  python run.py --selftest  로 남은 스텁을 확인하세요.")
-            return 1
         except FileNotFoundError as exc:
             print(f"\n중단 — 입력 파일 없음:\n{exc}")
             return 1
@@ -341,12 +335,6 @@ def main(argv=None) -> int:
             rec = get_experiment(exp_id)(ctx)
             rec.save()
             print(f"[{exp_id}] 완료 ({time.perf_counter()-t0:.1f}s)")
-        except NotYetImplemented as exc:
-            print(f"\n[{exp_id}] 중단 — {exc}")
-            print("  python run.py --selftest  로 남은 스텁을 확인하세요.")
-            failed.append(exp_id)
-            if a.exp != "all":
-                return 1
         except FileNotFoundError as exc:
             print(f"\n[{exp_id}] 중단 — 입력 파일 없음:\n{exc}")
             failed.append(exp_id)

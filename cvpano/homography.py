@@ -3,8 +3,8 @@
 E3: normalize × refit_on_inliers 네 조합을 비교한다.
 E4: iterations × tau, seed 0~9 로 10회 반복해 분산을 본다.
 
-이 파일의 앞부분(apply_homography, transfer_error, reprojection_error,
-iterations_needed)은 **완성되어 있다**. 뒷부분 네 개가 스텁이다.
+앞부분(apply_homography, transfer_error, reprojection_error, iterations_needed)은
+공통 유틸리티이고, 뒷부분 네 개가 DLT·RANSAC 본체다.
 """
 from __future__ import annotations
 

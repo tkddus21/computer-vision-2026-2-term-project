@@ -120,7 +120,10 @@ class PipelineConfig:
     blend: BlendConfig = field(default_factory=BlendConfig)
 
     reference: str = "middle"               # "first" | "middle"   (E8)
-    frame_interval: Optional[int] = None    # E7: 로드한 프레임을 N장마다 다시 솎아낸다
+    frame_interval: Optional[int] = None    # 로드한 프레임을 N장마다 솎아낸다.
+    #   E7 은 이 필드를 쓰지 않는다 — 같은 폴더를 솎으면 간격 5 와 15 가 같은
+    #   프레임 집합이 돼 가짜 표가 나왔다(§5 12-14). extract_frames.py --every N 으로
+    #   뽑은 전용 폴더 4개를 쓴다.
     max_canvas_pixels: int = 60_000_000     # 캔버스 폭주 방어
 
     # ── 편의 ──
