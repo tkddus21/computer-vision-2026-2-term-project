@@ -144,11 +144,9 @@ experiments/     e1a … e9, 각각 run(ctx) 하나
 tools/
   synthetic.py     정답 호모그래피를 아는 합성 스윕 (촬영 전 검증)
   pick_points.py   체크포인트 클릭 입력
-  build_report.py  REPORT.md → PDF / Word
-assets/fonts/      보고서용 한글 TrueType 폰트
 data/              프레임 · summary.json · 체크포인트 JSON
 results/           실험별 stats.json · table.csv · 그림 · 최종 파노라마
-REPORT.md/.pdf/.docx
+REPORT.md / REPORT.pdf   보고서 원본 · 제출본
 ```
 
 ## 안전장치
@@ -160,16 +158,6 @@ REPORT.md/.pdf/.docx
   E5 가 "구멍 0개"라는 **그럴듯하지만 무의미한 표**를 조용히 뱉는다. 실제로 겪었다.
 - `max_canvas_pixels` — first 기준에서 캔버스가 발산할 수 있다(E8 참조).
   상한에 걸리면 `stats.json` 의 `canvas_clipped` 가 `true` 로 남는다.
-
-## 보고서 생성
-
-```bash
-python tools/build_report.py            # REPORT.md → REPORT.pdf + REPORT.docx
-python tools/build_report.py --pdf      # PDF 만
-```
-
-`assets/fonts/` 의 한글 TrueType 폰트를 쓴다. matplotlib 그림의 한글도
-`figures.py` 가 플랫폼별 폰트를 찾아 등록하므로 두부(□)가 나오지 않는다.
 
 ## 라이브러리 제한 (명세 2.2절)
 
@@ -195,7 +183,7 @@ python ../test_pairs.py      # 교수님 제공 채점기 자기검증
 
 | 요구 | 위치 |
 |---|---|
-| 최종 보고서 (PDF, 10쪽 이내) | `REPORT.pdf` (원본 `REPORT.md`, Word 판 `REPORT.docx`) |
+| 최종 보고서 (PDF, 10쪽 이내) | `REPORT.pdf` (원본 `REPORT.md`) |
 | 소스 코드 — 단계당 함수 1개 | `cvpano/` |
 | 실험별 단일 플래그 재현 | `python run.py --exp <id>` |
 | README · requirements.txt | 이 파일 · `requirements.txt` |
@@ -211,7 +199,7 @@ python ../test_pairs.py      # 교수님 제공 채점기 자기검증
 환산하고 HFOV 기본값 70° 를 쓰기 때문에 실제보다 **약 12% 작게** 나온다.
 이 프로젝트에서는 호모그래피로부터 `H = K R K^-1` 의 초점거리를 자가보정해
 다시 측정했고(1280px 폭 기준 f = 866 px, HFOV 72.9°), 그 결과 두 테이크의
-적합/부적합 판정이 뒤집혔다. 자세한 내용은 `REPORT.md` §1.2.
+적합/부적합 판정이 뒤집혔다. 자세한 내용은 `REPORT.md` §1.1.
 
 추출할 때 `--hfov 72.9` 를 넘기면 보고값이 조금 나아지지만, 주된 오차는
 선형 환산 쪽이라 완전히 해결되지는 않는다.

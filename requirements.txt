@@ -3,8 +3,3 @@
 numpy>=2.0
 opencv-python>=4.9      # 입출력(imread/imwrite/VideoCapture)과 색 변환(cvtColor)에만 사용
 matplotlib>=3.8         # 그림/표 출력
-
-# 보고서 생성 전용 (tools/build_report.py). 파이프라인에는 쓰이지 않는다.
-reportlab>=4.0          # REPORT.md → PDF
-python-docx>=1.1        # REPORT.md → Word
-fonttools>=4.50         # 한글 폰트 OTF→TTF 변환 (assets/fonts 생성 시 1회)
