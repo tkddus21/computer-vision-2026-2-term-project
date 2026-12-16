@@ -4,7 +4,7 @@
 **데이터** Set 1 `A001_12141248_C004.mov` (순수 회전) · Set 2 `A001_12141416_C015.mov` (시차 실패 분석)
 **코드·데이터** https://github.com/tkddus21/computer-vision-2026-2-term-project · **모든 수치는 `results/<실험>/stats.json` 에서 재현 가능**
 
-> **요약** NumPy 로 직접 구현한 파노라마 파이프라인(`cvpano/`, 2,859줄)과 비교 실험 10종(E1a–E9)의 정량 분석이다. iPhone 16 Pro 4K 수동 고정 촬영에 SIFT + 3σ 비례 기술 창, 비율 검정 0.75, Hartley 정규화 + 인라이어 재적합, 가운데 기준 프레임, 역방향 이중선형 와핑, α 블렌딩을 적용해 **구멍 0개 · 인라이어 중앙값 89.8% · 9.8 Mpx** 파노라마를 얻었다. 평행이동 데이터(Set 2)에서는 인라이어 비율이 **87.0%** 로 높게 유지됐지만, 손클릭 체크포인트 100점으로 재니 의자 위 점이 최대 **99.19 px** 어긋났다.
+> **요약** NumPy 로 직접 구현한 파노라마 파이프라인(`cvpano/`, 2,832줄)과 비교 실험 10종(E1a–E9)의 정량 분석이다. iPhone 16 Pro 4K 수동 고정 촬영에 SIFT + 3σ 비례 기술 창, 비율 검정 0.75, Hartley 정규화 + 인라이어 재적합, 가운데 기준 프레임, 역방향 이중선형 와핑, α 블렌딩을 적용해 **구멍 0개 · 인라이어 중앙값 89.8% · 9.8 Mpx** 파노라마를 얻었다. 평행이동 데이터(Set 2)에서는 인라이어 비율이 **87.0%** 로 높게 유지됐지만, 손클릭 체크포인트 100점으로 재니 의자 위 점이 최대 **99.19 px** 어긋났다.
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## 2. 파이프라인 개요
 
-영상 입출력·색변환·그리기·`numpy.linalg` 외의 CV API(`cv2.findHomography`, `cv2.warpPerspective`, `cv2.BFMatcher`, `cv2.GaussianBlur`, `cv2.distanceTransform` 등)를 쓰지 않고 전 단계를 NumPy 벡터화로 직접 구현했다(`cvpano/`, 총 2,859줄).
+영상 입출력·색변환·그리기·`numpy.linalg` 외의 CV API(`cv2.findHomography`, `cv2.warpPerspective`, `cv2.BFMatcher`, `cv2.GaussianBlur`, `cv2.distanceTransform` 등)를 쓰지 않고 전 단계를 NumPy 벡터화로 직접 구현했다(`cvpano/`, 총 2,832줄).
 
 **표 4.** 단계별 모듈과 핵심 구현
 
